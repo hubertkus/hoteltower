@@ -14,7 +14,7 @@
       "name": "Register",
       "type": "coreclr",
       "request": "launch",
-      "program": "${workspaceFolder}/src/services/Register/src/Register.Api/bin/Debug/net8.0/Register.Api.dll",
+      "program": "${workspaceFolder}/src/services/Register/src/Register.Api/bin/Debug/net10.0/Register.Api.dll",
       "cwd": "${workspaceFolder}/src/services/Register/src/Register.Api",
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development",
@@ -25,7 +25,7 @@
       "name": "Booking",
       "type": "coreclr",
       "request": "launch",
-      "program": "${workspaceFolder}/src/services/Book/src/Book.Api/bin/Debug/net8.0/Book.Api.dll",
+      "program": "${workspaceFolder}/src/services/Book/src/Book.Api/bin/Debug/net10.0/Book.Api.dll",
       "cwd": "${workspaceFolder}/src/services/Book/src/Book.Api",
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development",
