@@ -26,7 +26,7 @@ public class RegisterBookingController : Controller
             UserId = model.Id,
             Rooms = rooms.Select(r => new SelectListItem
             {
-                Value = r.Id.ToString(),
+                Value = roomRepository.GetRoomIdByName(r.Name).ToString(),
                 Text = r.Name
             })
         });

@@ -1,8 +1,17 @@
+using  Book.Data;
+using Microsoft.EntityFrameworkCore;
+using Room.Exceptions;
 
 namespace Room.Models;
 
 public class RoomRepository : IRoomRepository
 {
+    private readonly BookDbContext context;
+
+    public RoomRepository(BookDbContext _context)
+    {
+        context = _context;
+    }
     public List<Room> GetRooms()
     {
         List<Room> Rooms = new List<Room>();
@@ -15,5 +24,12 @@ public class RoomRepository : IRoomRepository
         Rooms.Add(new Room("4", "Pokój 4 osobowy z widokiem na morze"));
 
         return Rooms;
+    }
+    public async Task<Guid> GetRoomIdByName(string name)
+    {
+        var room = await context.Rooms.FirstOrDefaultAsync(r => r.Name == name);
+        if (room == null)
+            throw new InvalidRoomNameException(name);
+        return room.Id;
     }
 }
