@@ -17,18 +17,23 @@ public class RegisterBookingController : Controller
     }
 
     [HttpGet]
-    public IActionResult Index(RegisterUserResponse model)
+    public async Task<IActionResult> Index(RegisterUserResponse model)
     {
-
         var rooms = roomRepository.GetRooms();
+        var roomItems = new List<SelectListItem>();
+        foreach (var room in rooms)
+        {
+            roomItems.Add(new SelectListItem
+            {
+                Value = (await roomRepository.GetRoomIdByName(room.Name)).ToString(),
+                Text = room.Name
+            });
+        }
+
         return View(new RegisterBookingViewModel
         {
             UserId = model.Id,
-            Rooms = rooms.Select(r => new SelectListItem
-            {
-                Value = roomRepository.GetRoomIdByName(r.Name).ToString(),
-                Text = r.Name
-            })
+            Rooms = roomItems
         });
     }
 
